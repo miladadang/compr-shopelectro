@@ -71,10 +71,10 @@ h1 .co svg{width:.62em;height:.62em;flex:none;transform:translateY(.02em)}
   .copy{padding:24px 20px 0}.menu{display:none}
   h1{margin-top:8px;font-size:clamp(40px,11.2vw,84px)}
   .photo{position:relative;height:auto;width:min(100%,520px);margin:-10px auto 0;transform:none;grid-row:2}
-  .chip{position:absolute}.c1{right:4%;top:auto;bottom:46%}.c2{display:none}.c3{right:4%;bottom:8%}
+  
   .foot{padding-bottom:0}
 }
-@media(max-width:600px){.who b{font-size:13px}.who span{display:none}.kicker{font-size:12px}.btn{height:50px}.pill{padding-left:14px;font-size:13px;gap:8px}.pill i{width:30px;height:30px}.who .ava{width:38px;height:38px}.chip{padding:10px 14px}.c1{left:4%;right:auto;bottom:52%}}
+@media(max-width:600px){.who b{font-size:13px}.who span{display:none}.kicker{font-size:12px}.btn{height:50px}.pill{padding-left:14px;font-size:13px;gap:8px}.pill i{width:30px;height:30px}.who .ava{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* блок 2: что сейчас */
@@ -264,6 +264,18 @@ h1 .co svg{width:.62em;height:.62em;flex:none;transform:translateY(.02em)}
 .fin .sig{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 6px 0;font-size:13px;color:var(--grey)}
 @media(max-width:900px){.fin .stp{grid-column:1/-1}}
 .ar{width:1.05em;height:1.05em;flex:none;display:block}.pill i .ar{width:18px;height:18px}.btn .ar{width:20px;height:20px}
+.chips{display:contents}
+@media(max-width:1000px){
+  .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 20px 20px;position:relative;z-index:4}
+  .chips .chip{position:static;animation:none;padding:12px 12px}
+  .chips .chip b{font-size:26px}.chips .chip span{max-width:none;font-size:12px}
+  .c1,.c2,.c3{right:auto;left:auto;top:auto;bottom:auto;display:block}
+}
+@media(max-width:700px){
+  .btn,.acts .btn,.acts2 .btn,.go .btn{width:100%;justify-content:center}
+  .acts,.acts2,.go .btns{flex-direction:column;align-items:stretch}
+  .fin .btn{height:56px}
+}
 </style>
 </head>
 <body>
@@ -292,9 +304,11 @@ h1 .co svg{width:.62em;height:.62em;flex:none;transform:translateY(.02em)}
 
     <div class="photo"><img src="me-cutout.webp" alt="Милада, веб-дизайнер"></div>
 
+    <div class="chips">
     <div class="chip c1"><b>3+</b><span>года в веб-дизайне</span></div>
     <div class="chip c2"><b>40+</b><span>реализованных проектов</span></div>
     <div class="chip c3"><b>7+</b><span>стран, с которыми работала</span></div>
+    </div>
   </div>
 </header>
 
@@ -359,7 +373,7 @@ h1 .co svg{width:.62em;height:.62em;flex:none;transform:translateY(.02em)}
   <div class="cv">
     <div class="browser">
       <div class="bbar"><i></i><i></i><i></i><span>shopelectro.ru</span></div>
-      <div class="view" id="view"><iframe id="fr" src="concept.html?v=1" title="Концепт первого экрана" loading="eager"></iframe></div>
+      <div class="view" id="view"><iframe id="fr" src="concept.html?v=2" title="Концепт первого экрана" loading="eager"></iframe></div>
     </div>
     <div class="cvcap"><span><b>Живой макет.</b> Товары, цены и фото взяты с текущего сайта.</span><span class="live">Попробуйте поиск, размеры и корзину</span></div>
   </div>
@@ -565,7 +579,7 @@ h1 .co svg{width:.62em;height:.62em;flex:none;transform:translateY(.02em)}
 <div style="height:clamp(40px,5vw,80px)"></div>
 <script>
 const v=document.getElementById("view"),f=document.getElementById("fr");
-function fit(){if(innerWidth<=700){const w=v.clientWidth;f.style.width=w+"px";f.style.height="780px";f.style.transform="none";v.style.height="780px";return}f.style.width="1440px";f.style.height="860px";const k=v.clientWidth/1440;f.style.transform="scale("+k+")";v.style.height=(860*k)+"px"}
+function fit(){f.style.width="1440px";f.style.height="860px";const k=v.clientWidth/1440;f.style.transform="scale("+k+")";v.style.height=(860*k)+"px"}
 addEventListener("resize",fit);fit();
 </script>
 </body>
