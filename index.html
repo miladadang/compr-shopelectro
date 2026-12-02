@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Милада × ShopElectro — коммерческое предложение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fff;--stone:#f2f2f0;--mist:#e5e5ea;--grey:#6c6c6c;--ink:#080808;--red:#d9202b;
+  --sans:Inter,"Helvetica Neue",Arial,sans-serif;--r:clamp(1.25rem,1rem + .5vw,1.5rem);
+  --gut:clamp(1rem,.3rem + 2.6vw,3.5rem);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.35;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* верхняя строка */
+.topbar{max-width:2400px;margin:0 auto;padding:14px var(--gut);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.who{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.25;min-width:0}
+.who .ava{width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--stone);flex:none}
+.who .ava img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.who>div:last-child{min-width:0}.who b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{color:var(--grey);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:99px;padding:6px 6px 6px 22px;font-weight:600;font-size:15px;white-space:nowrap;transition:transform .3s var(--ease)}
+.pill i{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:16px}
+.pill:hover{transform:translateY(-2px)}
+
+/* первый экран */
+.hero{max-width:2400px;margin:0 auto;padding:0 var(--gut) var(--gut)}
+.frame{position:relative;overflow:hidden;background:var(--stone);border-radius:var(--r);min-height:max(640px,calc(100svh - 96px - var(--gut)));display:grid;grid-template-columns:1.1fr 1fr;isolation:isolate}
+.copy{position:relative;z-index:3;padding:clamp(28px,3.4vw,56px);display:flex;flex-direction:column;gap:clamp(18px,2vw,28px)}
+.menu{display:flex;gap:28px;font-size:15px;color:var(--grey)}
+.menu span:first-child{color:var(--ink)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;background:#fff;border-radius:99px;padding:8px 16px 8px 12px;align-self:flex-start}
+.kicker i{width:9px;height:9px;border-radius:50%;background:var(--red)}
+h1{font-size:clamp(44px,7.2vw,128px);line-height:.92;letter-spacing:-.055em;font-weight:700;margin-top:auto}
+h1 span{display:block}
+h1 .sub{font-weight:700;color:var(--ink)}
+h1 .co{display:inline-flex;align-items:center;gap:.14em}
+h1 .co svg{width:.62em;height:.62em;flex:none;transform:translateY(.02em)}
+.lead{font-size:clamp(16px,1.35vw,20px);color:#3a3a3a;max-width:520px;line-height:1.4}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:99px;font-weight:600;font-size:16px;transition:transform .3s var(--ease),background .2s}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{transform:translateY(-2px)}
+.btn.light{background:#fff}.btn.light:hover{background:var(--ink);color:#fff}
+
+/* фото */
+.photo{position:absolute;right:0;bottom:0;height:106%;aspect-ratio:1;z-index:1;pointer-events:none;transform:translate(6%,6%)}
+.photo img{width:100%;height:100%;object-fit:contain;display:block;animation:rise 1.1s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(1.02)}}
+
+/* плашки с цифрами */
+.chip{position:absolute;z-index:4;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 12px 40px #0000000f;animation:pop .9s var(--ease) both}
+.chip b{display:block;font-size:clamp(26px,2.4vw,40px);letter-spacing:-.04em;line-height:1}
+.chip span{display:block;font-size:13px;color:var(--grey);margin-top:6px;max-width:130px;line-height:1.25}
+.c1{right:4%;top:11%;animation-delay:.25s}
+.c2{right:41%;bottom:30%;animation-delay:.4s}
+.c3{right:5%;bottom:11%;animation-delay:.55s}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+.sign{position:absolute;z-index:4;left:clamp(28px,3.4vw,56px);bottom:clamp(24px,2.6vw,40px);display:none}
+
+/* подпись внизу слева */
+.foot{margin-top:auto;display:flex;gap:clamp(20px,3vw,44px);flex-wrap:wrap;padding-top:6px}
+.foot div{font-size:13px;color:var(--grey);line-height:1.35}
+.foot b{display:block;font-size:15px;color:var(--ink);font-weight:700}
+
+@media(max-width:1000px){
+  .frame{grid-template-columns:minmax(0,1fr);min-height:0}
+  .copy{padding:24px 20px 0}.menu{display:none}
+  h1{margin-top:8px;font-size:clamp(40px,11.2vw,84px)}
+  .photo{position:relative;height:auto;width:min(100%,520px);margin:-10px auto 0;transform:none;grid-row:2}
+  .chip{position:absolute}.c1{right:4%;top:auto;bottom:46%}.c2{display:none}.c3{right:4%;bottom:8%}
+  .foot{padding-bottom:0}
+}
+@media(max-width:600px){.who b{font-size:13px}.who span{display:none}.kicker{font-size:12px}.btn{height:50px}.pill{padding-left:14px;font-size:13px;gap:8px}.pill i{width:30px;height:30px}.who .ava{width:38px;height:38px}.chip{padding:10px 14px}.c1{left:4%;right:auto;bottom:52%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* блок 2: что сейчас */
+.sec{max-width:2400px;margin:0 auto;padding:clamp(56px,7vw,120px) var(--gut) 0}
+.sech{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:end;margin-bottom:clamp(28px,3.4vw,52px)}
+.sech>div{grid-column:1/8}.sech>p{grid-column:8/13}
+.lab{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--grey)}
+.lab b{color:var(--ink)}
+.sech h2{font-size:clamp(34px,5vw,84px);line-height:.96;letter-spacing:-.05em;font-weight:700;margin-top:14px}
+.sech p{font-size:clamp(16px,1.3vw,20px);color:#3a3a3a;max-width:520px}
+.grp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-bottom:16px;align-items:stretch}
+.grp .shotc{grid-column:1/8}.grp .list{grid-column:8/13}
+.grp.rev .shotc{grid-column:6/13}.grp.rev .list{grid-column:1/6;grid-row:1}
+.shotc{background:var(--stone);border-radius:var(--r);padding:clamp(14px,1.6vw,24px);display:flex;flex-direction:column;gap:14px}
+.shotc .cap{display:flex;justify-content:space-between;font-size:13px;color:var(--grey);font-weight:500}
+.shotc .cap b{color:var(--ink);font-weight:700}
+.shot{position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #0000000d;flex:0 0 auto;margin:auto 0}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;z-index:3;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:700 13px var(--sans);display:grid;place-items:center;box-shadow:0 0 0 6px #d9202b33;transform:translate(-50%,-50%)}
+.list{display:grid;gap:16px;grid-auto-rows:1fr}
+.it{background:var(--stone);border-radius:var(--r);padding:clamp(18px,1.8vw,28px);display:grid;grid-template-columns:34px minmax(0,1fr);align-content:center;gap:8px 16px;transition:background .3s}
+.it:hover{background:#ebebe8}
+.it i{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:700 14px var(--sans);display:grid;place-items:center;font-style:normal;grid-row:span 2}
+.it i.n{background:var(--ink)}
+.it h3{font-size:clamp(18px,1.5vw,24px);letter-spacing:-.03em;font-weight:700;line-height:1.15}
+.it p{font-size:15px;color:#3a3a3a;line-height:1.4}
+.it p span{display:inline-block;min-width:74px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
+.it p.do span{color:var(--ink)}
+.it p.do{color:var(--ink);font-weight:500}
+.mob{background:var(--ink);color:#fff;border-radius:var(--r);padding:clamp(22px,2.6vw,44px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(18px,3vw,48px);margin-top:16px}
+.mob h3{grid-column:1/-1;font-size:clamp(22px,2.2vw,34px);letter-spacing:-.04em;font-weight:700}
+.mob div{font-size:15px;color:#c9c9c9}.mob div b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
+@media(max-width:1000px){.grp .shotc,.grp .list,.grp.rev .shotc,.grp.rev .list{grid-column:1/-1;grid-row:auto}.sech>div,.sech>p{grid-column:1/-1}.mob{grid-template-columns:1fr}.pin{width:26px;height:26px;font-size:12px}}
+
+/* блок 3: концепт */
+.cv{background:var(--stone);border-radius:var(--r);padding:clamp(12px,1.4vw,20px)}
+.browser{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 24px 70px #0000001f,0 0 0 1px #0000000f}
+.bbar{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;background:#f7f7f8;border-bottom:1px solid var(--mist)}
+.bbar i{width:11px;height:11px;border-radius:50%;background:#d8d9dc}
+.bbar span{margin:0 auto;font-size:12px;font-weight:600;color:var(--grey);background:#fff;border:1px solid var(--mist);border-radius:8px;padding:5px 64px}
+.view{position:relative;overflow:hidden}
+.view iframe{position:absolute;left:0;top:0;width:1440px;height:860px;border:0;transform-origin:0 0}
+.cvcap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 6px 2px;font-size:13px;color:var(--grey)}
+.cvcap b{color:var(--ink)}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e88;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #22c55e00}}
+.sub3{display:flex;align-items:baseline;gap:14px;margin:clamp(36px,4vw,64px) 0 18px}
+.sub3 h3{font-size:clamp(24px,2.6vw,40px);letter-spacing:-.045em;font-weight:700}
+.sub3 span{font-size:14px;color:var(--grey)}
+.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.dn{grid-column:span 3;background:var(--stone);border-radius:var(--r);padding:clamp(18px,1.8vw,28px);display:flex;flex-direction:column;gap:10px;min-height:210px;transition:background .3s}
+.dn:hover{background:#ebebe8}
+.dn .tg{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:var(--grey)}
+.dn .ok{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px}
+.dn .nm{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:700 13px var(--sans);display:grid;place-items:center}
+.dn h4{font-size:clamp(18px,1.5vw,24px);letter-spacing:-.03em;font-weight:700;line-height:1.15;margin-top:36px}
+.dn p{font-size:15px;color:#3a3a3a;line-height:1.4}
+.dn.next{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mist)}
+.dn.next:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media(max-width:1000px){.dn{grid-column:span 6}}
+@media(max-width:600px){.dn{grid-column:1/-1;min-height:0}.dn h4{margin-top:12px}.bbar span{padding:5px 24px}}
+
+/* блок 4: команда */
+.team{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.pc{grid-column:span 6;background:var(--stone);border-radius:var(--r);padding:clamp(14px,1.4vw,20px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2vw,32px)}
+.pc .ph{position:relative;border-radius:calc(var(--r) - 8px);background:#e8e8e5;overflow:hidden;min-height:340px;display:grid;place-items:center}
+.pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.pc .ph.cut img{object-fit:contain;object-position:50% 100%;inset:auto 0 0 0;height:104%;width:100%}
+.pc .ph .ini{font-size:clamp(48px,6vw,96px);font-weight:700;letter-spacing:-.06em;color:#b9b9b5}
+.pc .tag{position:absolute;left:12px;top:12px;z-index:2;background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600}
+.pc .body{display:flex;flex-direction:column;gap:14px;padding:clamp(6px,1vw,14px) clamp(4px,.6vw,10px) clamp(6px,1vw,14px) 0}
+.pc h3{font-size:clamp(28px,2.8vw,46px);letter-spacing:-.05em;font-weight:700;line-height:1}
+.pc .role{font-size:15px;color:var(--grey)}
+.pc .st{display:flex;gap:clamp(14px,2vw,28px);flex-wrap:wrap;padding:14px 0;border-block:1px solid #0000001a}
+.pc .st div{font-size:12px;color:var(--grey);line-height:1.25}
+.pc .st b{display:block;font-size:clamp(22px,2vw,30px);color:var(--ink);letter-spacing:-.04em;line-height:1.05}
+.pc .lbl{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--grey);margin-top:2px}
+.pc ul{list-style:none;padding:0;display:grid;gap:9px}
+.pc li{position:relative;padding-left:22px;font-size:15px;line-height:1.35;color:#2a2a2a}
+.pc li::before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.pc .ct{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
+.pc .ct a,.pc .ct span{font-size:13px;font-weight:600;background:#fff;border-radius:99px;padding:8px 14px}
+.pc .ct a:hover{background:var(--ink);color:#fff}
+.flow{margin-top:16px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.flow div{grid-column:span 4;border-radius:var(--r);box-shadow:inset 0 0 0 1.5px var(--mist);padding:clamp(16px,1.6vw,24px);font-size:15px;color:#3a3a3a;line-height:1.4}
+.flow b{display:flex;align-items:center;gap:10px;font-size:clamp(17px,1.4vw,21px);letter-spacing:-.03em;color:var(--ink);margin-bottom:6px}
+.flow b i{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 12px var(--sans);font-style:normal}
+@media(max-width:1200px){.pc{grid-column:1/-1}}
+@media(max-width:700px){.pc{grid-template-columns:1fr}.pc .ph{min-height:300px}.flow div{grid-column:1/-1}}
+
+/* блок 5: тарифы */
+.tf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.tc{grid-column:span 4;background:var(--stone);border-radius:var(--r);padding:clamp(20px,2vw,32px);display:flex;flex-direction:column;gap:18px;position:relative}
+.tc.hit{background:var(--ink);color:#fff}
+.tc .top{min-height:28px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--grey)}
+.tc.hit .top{color:#bdbdbd}
+.tc .badge{background:var(--red);color:#fff;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700}
+.tc h3{font-size:clamp(26px,2.4vw,38px);letter-spacing:-.045em;font-weight:700;line-height:1}
+.tc .sum{font-size:15px;color:#3a3a3a;line-height:1.4;min-height:42px}
+.tc.hit .sum{color:#cfcfcf}
+.tc .price{font-size:clamp(40px,4.2vw,68px);font-weight:700;letter-spacing:-.06em;line-height:1}
+.tc .price small{font-size:.38em;letter-spacing:-.02em;font-weight:600;color:var(--grey);margin-left:4px}
+.tc.hit .price small{color:#bdbdbd}
+.tc .pg{display:flex;gap:10px;flex-wrap:wrap;padding:14px 0;border-block:1px solid #0000001a}
+.tc.hit .pg{border-color:#ffffff26}
+.tc .pg div{font-size:12px;color:var(--grey);line-height:1.25}
+.tc.hit .pg div{color:#bdbdbd}
+.tc .pg b{display:block;font-size:24px;color:var(--ink);letter-spacing:-.04em}
+.tc.hit .pg b{color:#fff}
+.tc .pg div+div{margin-left:clamp(8px,1.6vw,24px)}
+.tc ul{list-style:none;padding:0;display:grid;gap:10px;font-size:15px;line-height:1.35}
+.tc li{position:relative;padding-left:26px}
+.tc li::before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;display:grid;place-items:center;line-height:1}
+.tc.hit li::before{background:#fff;color:var(--ink)}
+.tc li.no{color:#9a9a97}.tc li.no::before{content:"–";background:transparent;color:#9a9a97;box-shadow:inset 0 0 0 1.5px #c9c9c5}
+.tc .tot{display:none;margin-top:auto;padding-top:14px;border-top:1px solid #0000001a;font-size:13px;color:var(--grey);line-height:1.35}
+.tc.hit .tot{border-color:#ffffff26;color:#bdbdbd}
+.tc .tot b{display:block;font-size:20px;color:var(--ink);letter-spacing:-.03em}
+.tc.hit .tot b{color:#fff}
+.dev{margin-top:16px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;background:var(--stone);border-radius:var(--r);padding:clamp(20px,2vw,32px);align-items:center}
+.dev .l{grid-column:span 4}
+.dev .l b{display:block;font-size:clamp(20px,1.8vw,28px);letter-spacing:-.04em;line-height:1.1}
+.dev .l span{font-size:14px;color:var(--grey);display:block;margin-top:6px}
+.dev .it2{grid-column:span 2;font-size:13px;color:var(--grey);line-height:1.3}
+.dev .it2 b{display:block;font-size:clamp(20px,1.8vw,28px);color:var(--ink);letter-spacing:-.04em}
+.dev .it2.sum2{grid-column:span 2}
+@media(max-width:1100px){.tc{grid-column:1/-1}.dev .l{grid-column:1/-1}.dev .it2,.dev .it2.sum2{grid-column:span 4}}
+
+/* блок 6: старт */
+.st3{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.sc{grid-column:span 4;background:var(--stone);border-radius:var(--r);padding:clamp(20px,2vw,32px);display:flex;flex-direction:column;gap:10px;min-height:230px}
+.sc i{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 15px var(--sans);font-style:normal}
+.sc h3{font-size:clamp(22px,2vw,32px);letter-spacing:-.045em;font-weight:700;line-height:1.05;margin-top:40px}
+.sc p{font-size:15px;color:#3a3a3a;line-height:1.4}
+.need{grid-column:span 6;border-radius:var(--r);box-shadow:inset 0 0 0 1.5px var(--mist);padding:clamp(20px,2vw,32px)}
+.need h3{font-size:clamp(20px,1.8vw,28px);letter-spacing:-.04em;font-weight:700;margin-bottom:14px}
+.need ul{list-style:none;padding:0;display:grid;gap:10px;font-size:15px;line-height:1.35;color:#2a2a2a}
+.need li{position:relative;padding-left:22px}
+.need li::before{content:"";position:absolute;left:0;top:.45em;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.go{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:var(--r);padding:clamp(26px,3.4vw,56px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:end;overflow:hidden;position:relative}
+.go h3{grid-column:1/8;font-size:clamp(40px,6vw,104px);letter-spacing:-.06em;line-height:.92;font-weight:700}
+.go .r{grid-column:8/13;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.go p{font-size:clamp(15px,1.2vw,18px);color:#cfcfcf;max-width:420px}
+.go .btns{display:flex;gap:10px;flex-wrap:wrap}
+.go .btn{background:#fff;color:var(--ink)}.go .btn.red{background:var(--red);color:#fff}
+.go .btn:hover{transform:translateY(-2px)}
+.sig{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--grey);padding:6px 4px 0}
+@media(max-width:1100px){.sc,.need{grid-column:1/-1}.sc{min-height:0}.go h3,.go .r{grid-column:1/-1}}
+
+/* тарифы v2: цена за сайт и разбивка по ролям */
+.tc .big{display:flex;flex-direction:column;gap:2px}
+.tc .big span{font-size:13px;color:var(--grey);font-weight:600}
+.tc.hit .big span{color:#bdbdbd}
+.tc .price{font-size:clamp(34px,3.7vw,58px);white-space:nowrap}
+.rb{border-radius:calc(var(--r) - 8px);background:#fff;padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.tc.hit .rb{background:#1c1c1c}
+.rb.grow{flex:1}
+.rb .hd{display:flex;align-items:center;gap:10px}
+.rb .av{width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--stone);flex:none}
+.rb .av img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+.rb .hd>div:not(.av){flex:1;min-width:0;font-size:12px;color:var(--grey);line-height:1.2}
+.rb .hd b{display:block;font-size:15px;color:var(--ink);letter-spacing:-.02em}
+.tc.hit .rb .hd b{color:#fff}.tc.hit .rb .hd>div:not(.av){color:#bdbdbd}
+.rb .hd em{font-style:normal;font-weight:700;font-size:16px;letter-spacing:-.03em;white-space:nowrap}
+.rb .cnt{font-size:12px;font-weight:600;color:var(--grey);background:var(--stone);border-radius:8px;padding:5px 10px;align-self:flex-start}
+.tc.hit .rb .cnt{background:#2a2a2a;color:#cfcfcf}
+.rb ul{gap:8px;font-size:14px}
+.rb li{padding-left:24px}
+.rb li{display:flex;justify-content:space-between;gap:10px}.rb li span{font-weight:600;color:var(--grey);white-space:nowrap}
+.tc.hit .rb li span{color:#bdbdbd}
+.note5{margin-top:16px;font-size:13px;color:var(--grey);padding:0 4px}
+
+/* финал */
+.fin{max-width:2400px;margin:clamp(56px,7vw,120px) auto 0;padding:0 var(--gut)}
+.fin .fr{background:var(--stone);border-radius:var(--r);padding:clamp(26px,3.6vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.fin h2{grid-column:1/-1;font-size:clamp(40px,7.4vw,136px);line-height:.92;letter-spacing:-.06em;font-weight:700}
+.fin h2 span{display:block;color:#9a9a97}
+.fin .steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,64px)}
+.fin .stp{grid-column:span 4;border-top:1.5px solid var(--ink);padding-top:16px}
+.fin .stp small{display:block;font-size:13px;font-weight:600;color:var(--grey);margin-bottom:26px}
+.fin .stp b{display:block;font-size:clamp(20px,1.8vw,28px);letter-spacing:-.04em;line-height:1.1;margin-bottom:8px}
+.fin .stp p{font-size:15px;color:#3a3a3a;max-width:340px;line-height:1.4}
+.fin .acts2{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:clamp(28px,3.4vw,52px)}
+.fin .btn{height:60px;padding:0 30px;font-size:17px}
+.fin .btn.red{background:var(--red);color:#fff}
+.fin .sig{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 6px 0;font-size:13px;color:var(--grey)}
+@media(max-width:900px){.fin .stp{grid-column:1/-1}}
+.ar{width:1.05em;height:1.05em;flex:none;display:block}.pill i .ar{width:18px;height:18px}.btn .ar{width:20px;height:20px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="who"><div class="ava"><img src="me.jpg" alt="Милада"></div>
+    <div><b>Милада × ShopElectro</b><span>Коммерческое предложение, 02.12.2026</span></div></div>
+  <a class="pill" href="#prices">Смотреть цены <i><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></i></a>
+</div>
+
+<header class="hero" id="top">
+  <div class="frame">
+    <div class="copy">
+      <span class="kicker"><i></i>Коммерческое предложение на разработку сайта</span>
+      <h1><span class="sub">Новый сайт</span><span>для&nbsp;<span class="co">ShopElectro</span></span></h1>
+      <p class="lead">Обновим дизайн магазина и сделаем каталог удобнее, чтобы покупателю было проще найти нужный товар, проверить характеристики и оформить заказ.</p>
+      <div class="acts">
+        <a class="btn dark" href="#now">Что сейчас на сайте <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
+        <a class="btn light" href="https://t.me/milada_dang" target="_blank" rel="noopener">Написать в телеграм</a>
+      </div>
+      <div class="foot">
+        <div><b>Милада, веб-дизайнер</b>сайты для бизнеса и экспертов</div>
+        <div><b>milada.dang</b>t.me/milada_dang</div>
+      </div>
+    </div>
+
+    <div class="photo"><img src="me-cutout.webp" alt="Милада, веб-дизайнер"></div>
+
+    <div class="chip c1"><b>3+</b><span>года в веб-дизайне</span></div>
+    <div class="chip c2"><b>40+</b><span>реализованных проектов</span></div>
+    <div class="chip c3"><b>7+</b><span>стран, с которыми работала</span></div>
+  </div>
+</header>
+
+
+<section class="sec" id="now">
+  <div class="sech">
+    <div><span class="lab"><b>02</b> / что сейчас</span><h2>Что мешает покупателю на сайте сейчас</h2></div>
+    <p>Я прошла по shopelectro.ru так, как это делает человек, которому нужна конкретная батарейка или блок питания: главная, каталог, карточка товара, заказ. Вот где он теряется.</p>
+  </div>
+
+  <div class="grp">
+    <div class="shotc">
+      <div class="cap"><b>Главная страница</b><span>shopelectro.ru</span></div>
+      <div class="shot"><img src="now.jpg" alt="Главная shopelectro.ru сейчас">
+        <span class="pin" style="left:36%;top:8%">1</span><span class="pin" style="left:97%;top:25%">2</span>
+        <span class="pin" style="left:31%;top:46%">3</span><span class="pin" style="left:95%;top:37%">4</span></div>
+    </div>
+    <div class="list">
+      <div class="it"><i>1</i><h3>Шапка собрана «в кучу»</h3>
+        <p>телефон прилип к логотипу, почта, график и три ссылки лежат вразнобой.</p></div>
+      <div class="it"><i>2</i><h3>13 разделов в два ряда</h3>
+        <p>аккумуляторы стоят рядом с зонтами, рыбалкой и новогодними товарами.</p></div>
+      <div class="it"><i>3</i><h3>Витрина без пользы</h3>
+        <p>три крупные карточки «от 51 руб.», без подбора по размеру и по устройству.</p></div>
+      <div class="it"><i>4</i><h3>Сильные стороны спрятаны</h3>
+        <p>сборка аккумуляторов, ремонт и пайка на заказ лежат в самом низу страницы.</p></div>
+    </div>
+  </div>
+
+  <div class="grp rev">
+    <div class="shotc">
+      <div class="cap"><b>Карточка товара</b><span>блок питания AMTOK NB-AC-06</span></div>
+      <div class="shot"><img src="now-product.jpg" alt="Карточка товара на shopelectro.ru сейчас">
+        <span class="pin" style="left:19%;top:86%">5</span><span class="pin" style="left:76%;top:40%">6</span><span class="pin" style="left:58%;top:63%">6</span><span class="pin" style="left:45%;top:87%">7</span></div>
+    </div>
+    <div class="list">
+      <div class="it"><i>5</i><h3>Характеристики спрятаны под описанием</h3>
+        <p>напряжение, ток и тип разъёма лежат ниже длинного описания, а для блока питания это главное.</p></div>
+      <div class="it"><i>6</i><h3>Заказ ждёт звонка менеджера</h3>
+        <p>«после покупки позвонит менеджер», а график пн–чт 10–18, пт до 17. Кнопка «Заказать» в один клик выглядит серой и неактивной.</p></div>
+      <div class="it"><i>7</i><h3>Доставка и цены лежат внизу</h3>
+        <p>стоимость доставки по СПб и по России видна только после прокрутки, мелким шрифтом.</p></div>
+      <div class="it"><i class="n">+</i><h3>Пустые отзывы и странный заголовок</h3>
+        <p>«У этого товара пока нет отзывов», а в заголовке вкладки розница названа оптом: «купить оптом в СПб, цена 1192.0 за шт».</p></div>
+    </div>
+  </div>
+
+  <div class="mob">
+    <h3>На телефоне первый экран почти пустой</h3>
+    <div><b>Нет поиска и корзины</b>В шапке только меню, логотип, телефон и почта.</div>
+    <div><b>Одна карточка на экран</b>Крупная витрина «аккумуляторы AAA» занимает почти весь экран.</div>
+    <div><b>Каталог спрятан</b>Чтобы выбрать товар, нужно открыть меню и искать нужный раздел.</div>
+  </div>
+</section>
+
+<section class="sec" id="concept">
+  <div class="sech">
+    <div><span class="lab"><b>03</b> / что можно сделать</span><h2>Концепт первого экрана</h2></div>
+    <p>Так может выглядеть главная ShopElectro: белый с красным из логотипа, понятный поиск, подбор по размеру и товары с ценами сразу на первом экране.</p>
+  </div>
+
+  <div class="cv">
+    <div class="browser">
+      <div class="bbar"><i></i><i></i><i></i><span>shopelectro.ru</span></div>
+      <div class="view" id="view"><iframe id="fr" src="concept.html?v=1" title="Концепт первого экрана" loading="eager"></iframe></div>
+    </div>
+    <div class="cvcap"><span><b>Живой макет.</b> Товары, цены и фото взяты с текущего сайта.</span><span class="live">Попробуйте поиск, размеры и корзину</span></div>
+  </div>
+
+  <div class="sub3"><h3>Что сделали в концепте</h3><span>ответ на ошибки главной страницы</span></div>
+  <div class="cards">
+    <div class="dn"><div class="tg"><span>вместо п. 1</span><b class="ok">✓</b></div><h4>Чистая шапка</h4><p>Каталог, поиск и корзина на привычных местах, один телефон, ссылки собраны в тонкую строку.</p></div>
+    <div class="dn"><div class="tg"><span>вместо п. 2</span><b class="ok">✓</b></div><h4>Главные категории</h4><p>Вместо двух рядов меню: быстрые ссылки и четыре крупные плитки категорий.</p></div>
+    <div class="dn"><div class="tg"><span>вместо п. 3</span><b class="ok">✓</b></div><h4>Подбор по размеру</h4><p>AA, AAA, 18650, CR2032, 9V в один клик, плюс поле для модели устройства и хиты с ценой.</p></div>
+    <div class="dn"><div class="tg"><span>вместо п. 4</span><b class="ok">✓</b></div><h4>Услуги на виду</h4><p>Доставка, сборка и ремонт аккумуляторов вынесены на первый экран.</p></div>
+  </div>
+
+  <div class="sub3"><h3>Что можно сделать дальше</h3><span>карточка товара и заказ</span></div>
+  <div class="cards">
+    <div class="dn next"><div class="tg"><span>для п. 5</span><b class="nm">5</b></div><h4>Параметры у цены</h4><p>Напряжение, ток и разъём рядом с ценой и фильтры по ним в каталоге.</p></div>
+    <div class="dn next"><div class="tg"><span>для п. 6</span><b class="nm">6</b></div><h4>Заказ без ожидания</h4><p>Оформление в несколько шагов, статус заказа и понятная кнопка вместо серой.</p></div>
+    <div class="dn next"><div class="tg"><span>для п. 7</span><b class="nm">7</b></div><h4>Доставка в карточке</h4><p>Город, служба, срок и цена доставки сразу рядом с кнопкой «В корзину».</p></div>
+    <div class="dn next"><div class="tg"><span>для п. 8</span><b class="nm">8</b></div><h4>Отзывы и описания</h4><p>Рейтинг и отзывы без пустых состояний, аккуратные заголовки страниц.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="team">
+  <div class="sech">
+    <div><span class="lab"><b>04</b> / команда</span><h2>Кто будет делать сайт</h2></div>
+    <p>Над проектом работают двое: Милада отвечает за дизайн и структуру, Даниил за вёрстку, магазин на WordPress и запуск.</p>
+  </div>
+
+  <div class="team">
+    <article class="pc">
+      <div class="ph cut"><span class="tag">Дизайн</span><img src="me-cutout.webp" alt="Милада, веб-дизайнер"></div>
+      <div class="body">
+        <h3>Милада</h3>
+        <span class="role">Веб-дизайнер · milada.dang</span>
+        <div class="st"><div><b>3+</b>года в веб-дизайне</div><div><b>40+</b>проектов</div><div><b>7+</b>стран</div></div>
+        <span class="lbl">Отвечает за</span>
+        <ul>
+          <li>Концепт и визуальный стиль магазина</li>
+          <li>Структуру каталога, карточки товара и заказа</li>
+          <li>Дизайн-макеты страниц для компьютера и телефона</li>
+          <li>Передачу макетов разработчику и приёмку результата</li>
+        </ul>
+        <div class="ct"><a href="https://t.me/milada_dang" target="_blank" rel="noopener">t.me/milada_dang</a></div>
+      </div>
+    </article>
+
+    <article class="pc">
+      <div class="ph"><span class="tag">Разработка</span><span class="ini">ДС</span><img src="dev.jpg" alt="Даниил Сорокин, разработчик сайтов" onerror="this.remove()"></div>
+      <div class="body">
+        <h3>Даниил Сорокин</h3>
+        <span class="role">Разработчик сайтов · Минск, Беларусь</span>
+        <div class="st"><div><b>WordPress</b>платформа магазина</div><div><b>WooCommerce</b>каталог и заказы</div></div>
+        <span class="lbl">Отвечает за</span>
+        <ul>
+          <li>Адаптивную вёрстку по готовым макетам</li>
+          <li>Интеграцию с WordPress и WooCommerce: каталог, поиск, фильтры, корзина</li>
+          <li>Перенос товаров с действующего сайта</li>
+          <li>Тестирование, запуск и передачу доступов</li>
+        </ul>
+        <div class="ct"><span>sorokin.website</span></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="flow">
+    <div><b><i>1</i>Дизайн</b>Милада готовит концепт и макеты всех страниц.</div>
+    <div><b><i>2</i>Вёрстка и магазин</b>Даниил верстает макеты и подключает WordPress и WooCommerce.</div>
+    <div><b><i>3</i>Запуск</b>Тестирование, перенос товаров и передача сайта заказчику.</div>
+  </div>
+</section>
+
+<section class="sec" id="prices">
+  <div class="sech">
+    <div><span class="lab"><b>05</b> / тарифы</span><h2>Сайт под ключ: три варианта</h2></div>
+    <p>Цена указана за сайт целиком. Внутри каждого тарифа видно, что входит в дизайн Милады и что в разработку Даниила.</p>
+  </div>
+
+  <div class="tf">
+    <article class="tc">
+      <div class="top"><span>01 · Старт</span></div>
+      <h3>Ключевые страницы</h3>
+      <p class="sum">Всё, что нужно покупателю, чтобы найти товар и оформить заказ.</p>
+      <div class="big"><span>Сайт под ключ</span><div class="price">от 155 000 ₽</div></div>
+      <div class="rb grow">
+        <div class="hd"><div class="av"><img src="me.jpg" alt=""></div><div><b>Дизайн</b>Милада</div><em>70 000 ₽</em></div>
+        <span class="cnt">6 шаблонов · ПК и телефон · 1 круг правок</span>
+        <ul>
+          <li>Главная страница (концепт готов)</li>
+          <li>Шапка, подвал и меню каталога</li>
+          <li>Список товаров и карточка товара</li>
+          <li>Корзина и оформление заказа</li>
+        </ul>
+      </div>
+      <div class="rb">
+        <div class="hd"><div class="av"><img src="dev.jpg" alt=""></div><div><b>Разработка</b>Даниил</div><em>85–90 тыс. ₽</em></div>
+        <ul>
+          <li>Адаптивная вёрстка<span>50 000</span></li>
+          <li>WordPress, WooCommerce, запуск<span>30 000</span></li>
+          <li>Перенос товаров<span>5–10 000</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="tc hit">
+      <div class="top"><span>02 · Стандарт</span><span class="badge">Рекомендую</span></div>
+      <h3>Весь магазин</h3>
+      <p class="sum">Полный путь покупателя, включая страницы доверия и услуги магазина.</p>
+      <div class="big"><span>Сайт под ключ</span><div class="price">от 185 000 ₽</div></div>
+      <div class="rb grow">
+        <div class="hd"><div class="av"><img src="me.jpg" alt=""></div><div><b>Дизайн</b>Милада</div><em>100 000 ₽</em></div>
+        <span class="cnt">16 шаблонов · ПК и телефон · 2 круга правок</span>
+        <ul>
+          <li>Всё из тарифа «Старт»</li>
+          <li>Каталог, категории, поиск и пустая выдача</li>
+          <li>Заказ принят, состояния корзины</li>
+          <li>Доставка, оплата, возврат, контакты, о компании</li>
+          <li>Ремонт, сборка аккумуляторов, опт</li>
+        </ul>
+      </div>
+      <div class="rb">
+        <div class="hd"><div class="av"><img src="dev.jpg" alt=""></div><div><b>Разработка</b>Даниил</div><em>85–90 тыс. ₽</em></div>
+        <ul>
+          <li>Адаптивная вёрстка<span>50 000</span></li>
+          <li>WordPress, WooCommerce, запуск<span>30 000</span></li>
+          <li>Перенос товаров<span>5–10 000</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="tc">
+      <div class="top"><span>03 · Полный</span></div>
+      <h3>Под вёрстку</h3>
+      <p class="sum">Все 24 страницы и материалы, с которыми разработчик работает без вопросов.</p>
+      <div class="big"><span>Сайт под ключ</span><div class="price">от 215 000 ₽</div></div>
+      <div class="rb grow">
+        <div class="hd"><div class="av"><img src="me.jpg" alt=""></div><div><b>Дизайн</b>Милада</div><em>130 000 ₽</em></div>
+        <span class="cnt">24 шаблона · ПК и телефон · 3 круга правок</span>
+        <ul>
+          <li>Всё из тарифа «Стандарт»</li>
+          <li>Статьи, 404, карта сайта, политика</li>
+          <li>Дизайн-система: цвета, шрифты, кнопки, состояния</li>
+          <li>Анимации и поведение элементов</li>
+          <li>Передача макетов и контроль вёрстки</li>
+        </ul>
+      </div>
+      <div class="rb">
+        <div class="hd"><div class="av"><img src="dev.jpg" alt=""></div><div><b>Разработка</b>Даниил</div><em>85–90 тыс. ₽</em></div>
+        <ul>
+          <li>Адаптивная вёрстка<span>50 000</span></li>
+          <li>WordPress, WooCommerce, запуск<span>30 000</span></li>
+          <li>Перенос товаров<span>5–10 000</span></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+  <p class="note5">Разработка одинакова во всех тарифах. Точную сумму переноса товаров Даниил назовёт после проверки выгрузки: итог зависит от неё, поэтому цена сайта указана «от».</p>
+</section>
+
+
+<section class="sec" id="start">
+  <div class="sech">
+    <div><span class="lab"><b>06</b> / как начать</span><h2>Что нужно для старта</h2></div>
+    <p>Несколько материалов от магазина, чтобы работа пошла без пауз, и что будет после запуска.</p>
+  </div>
+
+  <div class="st3">
+
+    <div class="need"><h3>От вас нужно</h3>
+      <ul>
+        <li>Выгрузка каталога: CSV, XLSX, JSON или данные из базы</li>
+        <li>Список товаров и категорий, которые нужно сохранить в новой версии</li>
+        <li>Логотип и фирменные материалы магазина</li>
+        <li>Лучшие фотографии товаров, если есть оригиналы</li>
+      </ul>
+    </div>
+    <div class="need"><h3>После запуска</h3>
+      <ul>
+        <li>Даниил передаёт код, тему WordPress, доступы и инструкцию</li>
+        <li>30 дней после запуска исправляет ошибки бесплатно</li>
+        <li>Новые страницы и функции оцениваем отдельно</li>
+        <li>Вы сами добавляете товары и правите тексты через админку</li>
+      </ul>
+    </div>
+</div>
+</section>
+
+
+<section class="fin" id="contact">
+  <div class="fr">
+    <h2>Договорились?<span>Ваш ход, Александр.</span></h2>
+    <div class="steps">
+      <div class="stp"><small>01</small><b>Созвон</b><p>Коротко обсуждаем задачу и выбираем тариф.</p></div>
+      <div class="stp"><small>02</small><b>Договор и предоплата</b><p>Фиксируем тариф, объём работ и сроки.</p></div>
+      <div class="stp"><small>03</small><b>Старт</b><p>Начинаю с макетов, затем передаю их Даниилу на вёрстку.</p></div>
+    </div>
+    <div class="acts2">
+      <a class="btn red" href="https://t.me/milada_dang" target="_blank" rel="noopener">Согласовать и начать <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></a>
+      <a class="btn light" href="https://t.me/milada_dang" target="_blank" rel="noopener">Ответить в телеграме</a>
+      <a class="btn light" href="#prices">К тарифам</a>
+    </div>
+  </div>
+  <div class="sig"><span>Подготовила Милада · веб-дизайнер · 02.12.2026</span><span>milada.dang · t.me/milada_dang</span></div>
+</section>
+<div style="height:clamp(40px,5vw,80px)"></div>
+<script>
+const v=document.getElementById("view"),f=document.getElementById("fr");
+function fit(){if(innerWidth<=700){const w=v.clientWidth;f.style.width=w+"px";f.style.height="780px";f.style.transform="none";v.style.height="780px";return}f.style.width="1440px";f.style.height="860px";const k=v.clientWidth/1440;f.style.transform="scale("+k+")";v.style.height=(860*k)+"px"}
+addEventListener("resize",fit);fit();
+</script>
+</body>
+</html>

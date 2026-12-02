@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopElectro — концепт первого экрана</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d9202b;--red-d:#b71820;--ink:#121316;--mute:#6b7078;--line:#e7e8ea;--soft:#f3f4f6;--r:26px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.4;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+
+/* верхняя строка */
+.util{font-size:13px;color:var(--mute)}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:16px}
+.util nav{display:flex;gap:24px}
+.util a:hover{color:var(--ink)}
+.util .tel{color:var(--ink);font-weight:700}
+.util .hrs{display:flex;gap:18px;align-items:center}
+
+/* шапка */
+header.main{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(12px)}
+.bar{display:flex;align-items:center;gap:16px;height:72px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.04em;white-space:nowrap}
+.logo em{font-style:normal;color:var(--red)}
+.logo svg{width:36px;height:36px;flex:none}
+.catbtn{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border:0;border-radius:14px;height:48px;padding:0 20px;font-weight:700;font-size:15px;cursor:pointer;transition:.2s;white-space:nowrap}
+.catbtn:hover{background:var(--red)}
+.search{flex:1;display:flex;align-items:center;gap:10px;height:48px;background:var(--soft);border:1.5px solid transparent;border-radius:14px;padding:0 6px 0 16px;min-width:0;transition:.2s}
+.search:focus-within{background:#fff;border-color:var(--ink)}
+.search input{flex:1;min-width:0;border:0;background:none;outline:0;font:500 15px Manrope,system-ui,sans-serif;color:var(--ink)}
+.search button{background:var(--red);color:#fff;border:0;border-radius:10px;height:36px;padding:0 18px;font-weight:700;font-size:14px;cursor:pointer}
+.search button:hover{background:var(--red-d)}
+.cart{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;white-space:nowrap;position:relative;padding:0 4px}
+.cart .ico{position:relative;width:46px;height:46px;border-radius:14px;border:1.5px solid var(--line);display:grid;place-items:center}
+.cart b{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:11px;display:grid;place-items:center;transition:transform .3s}
+.cart b.pop{transform:scale(1.4)}
+.cart small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+
+/* ссылки на разделы */
+.pills{display:flex;gap:8px;padding:14px 0 18px;overflow-x:auto;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pills a{flex:none;font-size:14px;font-weight:600;padding:9px 16px;border-radius:99px;background:var(--soft);transition:.2s}
+.pills a:hover{background:var(--ink);color:#fff}
+.pills a.hot{background:#fdecee;color:var(--red)}
+.pills a.hot:hover{background:var(--red);color:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}
+.card{border-radius:var(--r);position:relative;overflow:hidden}
+.lead{background:var(--soft);padding:46px 44px 36px;min-height:520px;display:flex;flex-direction:column}
+.kicker{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:#fff;border-radius:99px;padding:7px 14px 7px 10px;font-size:13px;font-weight:700}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+h1{font-size:clamp(36px,4.2vw,60px);line-height:1;letter-spacing:-.045em;font-weight:800;margin:22px 0 16px;max-width:58%;position:relative;z-index:2}
+h1 em{font-style:normal;color:var(--red)}
+.lead p.s{font-size:18px;color:var(--mute);max-width:360px;position:relative;z-index:2}
+.cta-row{display:flex;gap:10px;margin-top:26px;position:relative;z-index:2;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:16px;font-weight:700;font-size:16px;border:0;cursor:pointer;transition:.2s}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red-d);transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.trust{display:flex;gap:28px;margin-top:auto;padding-top:34px;position:relative;z-index:2;flex-wrap:wrap}
+.trust div{font-size:13px;color:var(--mute);line-height:1.3}
+.trust b{display:block;font-size:15px;color:var(--ink)}
+.stack{position:absolute;right:10px;top:70px;bottom:24px;width:40%;pointer-events:none}
+.stack img{position:absolute;mix-blend-mode:multiply;object-fit:contain;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.stack .a{width:78%;right:0;top:18%}
+.stack .b{width:56%;left:0;top:0;transform:rotate(-8deg)}
+.stack .c{width:48%;left:6%;bottom:0;transform:rotate(6deg)}
+.lead:hover .stack .a{transform:translateY(-8px) scale(1.03)}
+.lead:hover .stack .b{transform:rotate(-11deg) translateY(-6px)}
+.lead:hover .stack .c{transform:rotate(9deg) translateY(4px)}
+
+.col{display:grid;grid-template-rows:auto 1fr;gap:16px}
+.pick{background:var(--red);color:#fff;padding:30px 32px 28px}
+.pick h2{font-size:26px;line-height:1.1;letter-spacing:-.03em;font-weight:800;margin-bottom:8px}
+.pick p{font-size:14px;opacity:.85;max-width:320px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.chips button{background:#ffffff26;color:#fff;border:1.5px solid #ffffff55;border-radius:99px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+.chips button:hover{background:#fff;color:var(--red)}
+.chips button.on{background:#fff;color:var(--red);border-color:#fff}
+.pick .go{display:flex;align-items:center;justify-content:space-between;background:#fff;color:var(--ink);border-radius:14px;padding:0 6px 0 18px;height:50px;font-weight:700;font-size:14px;width:100%;border:0;cursor:pointer}
+.pick .go i{width:38px;height:38px;border-radius:10px;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal}
+
+.feat{background:#fff;border:1.5px solid var(--line);padding:22px;display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.feat .ph{background:var(--soft);border-radius:18px;aspect-ratio:1;display:grid;place-items:center;position:relative}
+.feat .ph{overflow:hidden}.feat .ph img{position:absolute;left:5%;top:5%;width:90%;height:90%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .3s}
+.badge{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:11px;font-weight:800;border-radius:8px;padding:3px 8px;letter-spacing:.02em}
+.feat h3{font-size:16px;line-height:1.25;letter-spacing:-.01em;margin:6px 0 10px;min-height:40px}
+.sp{display:flex;gap:6px;flex-wrap:wrap}
+.sp span{font-size:12px;font-weight:600;background:var(--soft);border-radius:8px;padding:3px 8px}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px}
+.price{font-size:26px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.add{background:var(--ink);color:#fff;border:0;border-radius:12px;height:44px;padding:0 18px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s;white-space:nowrap}
+.add:hover{background:var(--red)}.add.done{background:#16a34a}
+.dots{position:absolute;right:20px;top:20px;display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);cursor:pointer;transition:.2s}
+.dots i.on{background:var(--red);width:20px;border-radius:6px}
+
+.art{position:absolute;right:0;top:0;bottom:0;width:48%;background:url(hero.jpg) center/cover;mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%);pointer-events:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.lead:hover .art{transform:scale(1.03)}
+.col{grid-template-rows:1.55fr 1fr}
+.pick{display:flex;flex-direction:column;justify-content:space-between;padding:34px 34px 30px}
+.pick h2{font-size:34px}
+.pick p{font-size:15px;max-width:340px}
+.pick .chips button{padding:10px 18px;font-size:15px}
+.mdl{display:flex;align-items:center;background:#fff;border-radius:16px;padding:0 6px 0 18px;height:56px;gap:8px}
+.mdl input{flex:1;min-width:0;border:0;outline:0;background:none;font:600 15px Manrope,system-ui,sans-serif;color:var(--ink)}
+.mdl button{width:44px;height:44px;border:0;border-radius:12px;background:var(--red);color:#fff;font-size:18px;cursor:pointer}
+.mdl button:hover{background:var(--red-d)}
+.feat{grid-template-columns:104px 1fr;padding:16px 18px;gap:14px}
+.feat h3{font-size:14px;min-height:0;margin:2px 0 8px}
+.feat .row{margin-top:10px}.feat .price{font-size:22px}.feat .add{height:38px;padding:0 14px;font-size:13px}
+.feat .badge{left:6px;top:6px;font-size:10px}
+.feat .dots{right:16px;top:14px}
+/* ниже */
+.sec{padding:64px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}
+.sh h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.04em;font-weight:800}
+.sh a{font-weight:700;font-size:14px;border-bottom:2px solid var(--red);padding-bottom:2px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{background:var(--soft);border-radius:22px;aspect-ratio:1.05;position:relative;overflow:hidden;display:block;transition:.25s}
+.cat img{position:absolute;left:12%;top:8%;width:76%;height:66%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s}
+.cat:hover img{transform:scale(1.08)}
+.cat div{position:absolute;left:18px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px}
+.cat div i{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;transition:.2s}
+.cat:hover div i{background:var(--red);color:#fff}
+.cat small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pc{border:1.5px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;transition:.25s;background:#fff}
+.pc:hover{border-color:var(--ink);transform:translateY(-4px)}
+.pc .ph{background:var(--soft);border-radius:16px;aspect-ratio:1.1;display:grid;place-items:center;position:relative}
+.pc .ph{overflow:hidden}.pc .ph img{position:absolute;left:7%;top:7%;width:86%;height:86%;object-fit:contain;mix-blend-mode:multiply}
+.pc h3{font-size:15px;line-height:1.3;margin:14px 4px 10px;min-height:60px;font-weight:700}
+.pc .sp{margin:0 4px}
+.pc .row{margin:14px 4px 4px}
+.foot{height:80px}
+
+@media(max-width:1060px){
+  .hero{grid-template-columns:1fr}.lead{min-height:560px}h1{max-width:60%}
+  .cats,.grid4{grid-template-columns:repeat(2,1fr)}
+  .util .hrs span{display:none}
+}
+@media(max-width:700px){
+  .wrap{padding:0 16px}
+  .util nav{display:none}
+  .bar{flex-wrap:wrap;height:auto;padding:12px 0;gap:10px}
+  .search{order:5;flex-basis:100%}.catbtn span{display:none}.cart small,.cart span.t{display:none}
+  .logo{font-size:20px;gap:8px}.logo svg{width:30px;height:30px}.catbtn{padding:0 14px}.bar{gap:8px}.cart .ico{width:44px}
+  .lead{padding:28px 22px;min-height:0}h1{max-width:100%}.art{position:relative;width:calc(100% + 44px);margin:18px -22px -28px;height:280px;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(0deg,transparent 0,#000 30%)}.stack{position:relative;width:100%;height:240px;right:0;top:0;margin-top:10px}
+  .feat{grid-template-columns:110px 1fr;padding:16px}
+  .grid4{gap:10px}.pc h3{font-size:13px;min-height:52px}.price{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="util"><div class="wrap">
+  <div class="hrs"><span>пн–чт 10–18, пт до 17</span><a class="tel" href="tel:+79959803492">8 995 980-34-92</a></div>
+  <nav><a href="#">Доставка</a><a href="#">Оплата</a><a href="#">Возврат</a><a href="#">Контакты</a><a href="#">Скачать прайс</a></nav>
+</div></div>
+
+<header class="main"><div class="wrap">
+  <div class="bar">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#d9202b"/><text x="20" y="26" text-anchor="middle" font-family="Manrope,Arial" font-weight="800" font-style="italic" font-size="17" fill="#fff" letter-spacing="-1">SE</text></svg>
+      <span>Shop<em>Electro</em></span>
+    </a>
+    <button class="catbtn"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg><span>Каталог</span></button>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#6b7078" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+      <input id="q" placeholder="Название, модель или артикул, например «Батарейка 3R12»" autocomplete="off">
+      <button type="button">Найти</button>
+    </label>
+    <div class="cart"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cn">0</b></span><span class="t">Корзина<small id="ct">пока пусто</small></span></div>
+  </div>
+  <div class="pills">
+    <a href="#">Аккумуляторы</a><a href="#">Батарейки</a><a href="#">Зарядные устройства</a><a href="#">Блоки питания</a><a href="#">Фонари</a><a href="#">Измерительные приборы</a><a href="#">Автотовары</a><a href="#">Ремонт аккумуляторов</a><a class="hot" href="#">Сборка под заказ</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="card lead">
+      <span class="kicker"><i></i>Доставка по всей России</span>
+      <h1>Батарейки, аккумуляторы и <em>блоки питания</em></h1>
+      <p class="s">Найдём нужный элемент питания по размеру, ёмкости или модели устройства.</p>
+      <div class="cta-row"><a class="btn red" href="#hits">Смотреть каталог →</a><a class="btn ghost" href="#">Скачать прайс</a></div>
+      <div class="trust">
+        <div><b>DPD, PickPoint, DHL</b>Почта России, Деловые линии</div>
+        <div><b>Сборка и ремонт</b>аккумуляторов любой ёмкости</div>
+      </div>
+      <div class="art"></div>
+    </div>
+
+    <div class="col">
+      <div class="card pick">
+        <h2>Подберём по размеру</h2>
+        <p>Выберите типоразмер или введите модель устройства, покажем подходящее.</p>
+        <div class="chips" id="chips"><button>AA</button><button>AAA</button><button>18650</button><button>CR2032</button><button>9V</button><button>Крона</button></div>
+        <div class="mdl"><input id="mdl" placeholder="Или модель устройства, например Olympus BLM1"><button id="go" title="Найти">→</button></div>
+      </div>
+      <div class="card feat" id="feat" style="position:relative">
+        <div class="ph"><span class="badge">ХИТ</span><img id="fi" src="" alt=""></div>
+        <div>
+          <h3 id="fn"></h3>
+          <div class="sp" id="fs"></div>
+          <div class="row"><span class="price" id="fp"></span><button class="add" id="fa">В корзину</button></div>
+        </div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh"><h2>Категории</h2><a href="#">Весь каталог</a></div>
+    <div class="cats">
+      <a class="cat" href="#"><img src="tile-1.jpg" alt=""><div><span>Аккумуляторы<small>AA, AAA, Li-Pol, свинцовые</small></span><i>→</i></div></a>
+      <a class="cat" href="#"><img src="tile-7.jpg" alt=""><div><span>Батарейки<small>АА, часовые, дисковые</small></span><i>→</i></div></a>
+      <a class="cat" href="#"><img src="tile-3.jpg" alt=""><div><span>Зарядные устройства<small>для камер и аккумуляторов</small></span><i>→</i></div></a>
+      <a class="cat" href="#"><img src="tile-4.jpg" alt=""><div><span>Блоки питания<small>для ноутбуков, 12 В и 220 В</small></span><i>→</i></div></a>
+    </div>
+  </section>
+
+  <section class="sec" id="hits">
+    <div class="sh"><h2>Хиты продаж</h2><a href="#">Все товары</a></div>
+    <div class="grid4" id="grid"></div>
+  </section>
+  <div class="foot"></div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString('ru-RU')+' ₽';
+const P=[
+ {n:'Блок питания AMTOK NB-AC-06, 19 В / 3.42 A, 5.5×1.7',s:['19 В','3,42 А','5,5×1,7'],p:1192,i:'p-amtok-nb.jpg'},
+ {n:'Блок питания AMTOK T-12-300, 12 В / 0.3 A',s:['12 В','0,3 А','сетевой'],p:422,i:'p-amtok-t12.jpg'},
+ {n:'Зарядное устройство BESTON BST-647D для OLYMPUS BLM1',s:['Olympus','BLM1','для камер'],p:460,i:'p-beston.jpg'},
+ {n:'Инвертор СОЮЗ CAR 400 metal, 400 Вт',s:['400 Вт','12→220 В','металл'],p:3920,i:'p-soyuz.jpg'}
+];
+let cart=0,sum=0,cur=0,timer;
+function addCart(p,btn){cart++;sum+=p;const n=$('#cn');n.textContent=cart;n.classList.add('pop');setTimeout(()=>n.classList.remove('pop'),300);
+  $('#ct').textContent=fmt(sum);const o=btn.textContent;btn.textContent='Добавлено ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent=o;btn.classList.remove('done')},1300)}
+/* сетка */
+$('#grid').innerHTML=P.map((x,i)=>`<article class="pc"><div class="ph"><img src="${x.i}" alt=""></div><h3>${x.n}</h3><div class="sp">${x.s.map(t=>`<span>${t}</span>`).join('')}</div><div class="row"><span class="price">${fmt(x.p)}</span><button class="add" data-i="${i}">В корзину</button></div></article>`).join('');
+$('#grid').onclick=e=>{const b=e.target.closest('.add');if(b)addCart(P[b.dataset.i].p,b)};
+/* карточка в hero */
+$('#dots').innerHTML=P.map((_,i)=>`<i data-i="${i}"></i>`).join('');
+function show(i){cur=i;const x=P[i];$('#fi').style.opacity=0;setTimeout(()=>{$('#fi').src=x.i;$('#fi').style.opacity=1},150);
+  $('#fn').textContent=x.n;$('#fs').innerHTML=x.s.map(t=>`<span>${t}</span>`).join('');$('#fp').textContent=fmt(x.p);
+  document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i))}
+function auto(){clearInterval(timer);timer=setInterval(()=>show((cur+1)%P.length),5000)}
+$('#dots').onclick=e=>{const d=e.target.closest('i');if(d){show(+d.dataset.i);auto()}};
+$('#fa').onclick=e=>addCart(P[cur].p,e.currentTarget);
+show(0);auto();
+/* подбор по размеру */
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.classList.contains('on');
+  document.querySelectorAll('#chips button').forEach(x=>x.classList.remove('on'));$('#q').value=on?'':b.textContent;if(!on)b.classList.add('on')};
+$('#go').onclick=()=>{const v=$('#mdl').value.trim();if(v)$('#q').value=v;$('#q').focus()};
+</script>
+</body>
+</html>
